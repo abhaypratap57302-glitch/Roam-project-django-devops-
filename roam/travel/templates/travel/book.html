@@ -1,0 +1,13 @@
+{% extends "travel/base.html" %}
+{% block title %}Plan your trip | Roam{% endblock %}
+{% block content %}
+<section>
+  <h2>Plan your trip</h2>
+  <p>Tell us where and when. We will email you a plan.</p>
+  <form class="form" method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button class="btn" type="submit">Send trip request</button>
+  </form>
+</section>
+{% endblock %}

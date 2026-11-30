@@ -1,0 +1,68 @@
+{% extends "travel/base.html" %}
+{% block content %}
+<div class="hero">
+  <h1>Find the island you will still be talking about next year.</h1>
+  <p>Curated tours, local insight and one place to plan it all across the Philippines.</p>
+  <div><a class="btn light" href="{% url 'book' %}">Plan your trip</a> <a class="btn ghost" href="#destinations">Explore destinations</a></div>
+</div>
+
+<section class="why">
+  <div>
+    <h2>Why travelers plan with Roam</h2>
+    <p>From quiet beaches to heritage towns, we make exploring easier, safer and more exciting with trips built by people who know the place.</p>
+    <div class="stats">
+      <div><strong>{{ stats.destinations }}</strong><span>Destinations</span></div>
+      <div><strong>{{ stats.packages }}</strong><span>Tour packages</span></div>
+      <div><strong>{{ stats.requests }}</strong><span>Trip requests</span></div>
+    </div>
+  </div>
+  <div class="feat">
+    <div class="tile"><h3>Local expertise</h3><p>Guides who craft experiences you will not find in a typical tour.</p></div>
+    <div class="tile"><h3>All-in-one booking</h3><p>Tell us where and when, and we handle the rest in one request.</p></div>
+    <div class="tile"><h3>Support when you need it</h3><p>Real people before, during and after your trip.</p></div>
+  </div>
+</section>
+
+<section id="destinations">
+  <h2>Top destinations</h2>
+  {% if q %}<p>Showing results for <strong>{{ q }}</strong>. <a href="{% url 'home' %}#destinations">Clear search</a></p>{% endif %}
+  <div class="rail">
+    {% for d in destinations %}
+    <a class="card t-{{ d.theme }}" href="{% url 'book' %}?destination={{ d.pk }}"{% if d.photo_src %} style="background-image:url('{{ d.photo_src }}')"{% endif %}>
+      <span class="price">from ₱{{ d.price_from }}</span>
+      <div class="card-body">
+        <h3>{{ d.name }}</h3>
+        <p>{{ d.tagline }}</p>
+        <p>★ {{ d.rating }} ({{ d.reviews }}) &nbsp; {{ d.region }}</p>
+      </div>
+    </a>
+    {% empty %}
+    <p>No destinations match that search.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="packages">
+  <div class="pk">
+    <div class="tile intro">
+      <h2>Tour packages</h2>
+      <p>Affordable, customizable and unforgettable adventures.</p>
+      <a class="btn" href="{% url 'book' %}">Request a package</a>
+    </div>
+    {% for p in packages %}
+    <a class="card t-{{ p.theme }}" href="{% url 'book' %}"{% if p.photo_src %} style="background-image:url('{{ p.photo_src }}')"{% endif %}>
+      <div class="card-body"><h3>{{ p.title }}</h3><p>{{ p.blurb }}</p></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Booking made as easy as 1, 2, 3</h2>
+  <div class="steps">
+    <div><span class="num">1</span><h3>Pick your destination</h3><p>Browse the places above and choose where you want to go.</p></div>
+    <div><span class="num">2</span><h3>Customize your trip</h3><p>Tell us your dates, group size and what you love to do.</p></div>
+    <div><span class="num">3</span><h3>Confirm and travel</h3><p>We reply by email with a plan. You pack.</p></div>
+  </div>
+</section>
+{% endblock %}

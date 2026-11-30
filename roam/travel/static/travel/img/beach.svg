@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7e3ee"/><stop offset="1" stop-color="#f6fbf8"/></linearGradient></defs>
+<rect width="300" height="420" fill="url(#s)"/>
+<circle cx="78" cy="92" r="30" fill="#fff3b0"/>
+<rect y="205" width="300" height="110" fill="#35c2c1"/>
+<rect y="205" width="300" height="26" fill="#7fe0dc"/>
+<path d="M0 305Q150 262 300 312V420H0Z" fill="#f1e0b0"/>
+<path d="M0 350Q150 306 300 356V420H0Z" fill="#e6cf98"/>
+<path d="M0 305Q150 262 300 312" stroke="#fff" stroke-width="6" fill="none" opacity=".85"/>
+<path d="M214 372Q204 296 232 232" stroke="#6b4a2f" stroke-width="9" fill="none" stroke-linecap="round"/>
+<g fill="#2f8f4e"><path d="M232 232Q200 198 168 226Q204 214 232 232zM232 232Q262 194 294 218Q260 212 232 232zM232 232Q222 190 246 166Q240 206 232 232zM232 232Q204 206 186 180Q220 196 232 232z"/></g>
+</svg>

@@ -1,0 +1,31 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Roam ^_^ | Make bookings and travel easy using Roam{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'travel/style.css' %}">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="{% url 'home' %}">Roam</a>
+      <nav aria-label="Main">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'home' %}#destinations">Destinations</a>
+        <a href="{% url 'home' %}#packages">Packages</a>
+      </nav>
+      <form class="search" action="{% url 'home' %}#destinations" method="get" role="search">
+        <input type="search" name="q" value="{{ q|default:'' }}" placeholder="Search a place or region" aria-label="Search destinations">
+      </form>
+      <a class="btn" href="{% url 'book' %}">Book now</a>
+    </header>
+    {% for m in messages %}<p class="msg" role="status">{{ m }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+    <footer>Roam is a practice project built with Django by Abhay .</footer>
+  </div>
+</body> 
+</html>
