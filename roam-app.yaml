@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: roam
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/abhaypratap57302-glitch/helm-roam-.git
+    targetRevision: main
+    path: helm/roam
+    helm:
+      releaseName: roam
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
